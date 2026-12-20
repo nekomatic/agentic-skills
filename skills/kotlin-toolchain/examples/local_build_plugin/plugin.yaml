@@ -1,0 +1,9 @@
+tasks:
+  generateStamp:
+    action: !com.example.stamp.tasks.stampVersion
+      outputDir: ${taskOutputDir}
+      settings: ${pluginSettings}
+
+generated:
+  resources:
+    - directory: ${tasks.generateStamp.action.outputDir}

@@ -1,0 +1,58 @@
+<!-- MIT License - Original .NET 9/10 WPF Fluent virtualized window skeleton.
+     Set ThemeMode="System" on <Application> in App.xaml (WPF0001 on .NET 9). -->
+<Window x:Class="Example.WpfFluentVirtualized.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Catalog Viewer"
+        Width="960"
+        Height="640"
+        MinWidth="640"
+        MinHeight="420">
+  <Grid Margin="16">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+
+    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+      <Button Content="Refresh"
+              AutomationProperties.AutomationId="Catalog_RefreshButton"
+              Command="{Binding RefreshCommand}"
+              Padding="16,6" />
+      <TextBlock Text="{Binding StatusText}"
+                 AutomationProperties.AutomationId="Catalog_StatusText"
+                 VerticalAlignment="Center"
+                 Margin="12,0,0,0" />
+    </StackPanel>
+
+    <!-- Never wrap this ListView in an outer ScrollViewer; virtualization requires bounded height. -->
+    <ListView Grid.Row="1"
+              ItemsSource="{Binding Entries}"
+              AutomationProperties.AutomationId="Catalog_ListView"
+              VirtualizingPanel.IsVirtualizing="True"
+              VirtualizingPanel.VirtualizationMode="Recycling"
+              VirtualizingPanel.ScrollUnit="Pixel"
+              ScrollViewer.CanContentScroll="True">
+      <ListView.ItemTemplate>
+        <DataTemplate>
+          <Grid Margin="4,2">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="120" />
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="100" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="{Binding Sku, Mode=OneTime}" FontWeight="SemiBold" />
+            <TextBlock Grid.Column="1" Text="{Binding Title, Mode=OneTime}" Margin="8,0" />
+            <TextBlock Grid.Column="2" Text="{Binding StockStatus, Mode=OneWay}" HorizontalAlignment="Right" />
+          </Grid>
+        </DataTemplate>
+      </ListView.ItemTemplate>
+    </ListView>
+
+    <TextBlock Grid.Row="2"
+               Text="VirtualizingStackPanel (Recycling)"
+               Opacity="{DynamicResource DeemphasizedTextOpacity}"
+               Margin="0,8,0,0" />
+  </Grid>
+</Window>

@@ -1,0 +1,35 @@
+root = true
+
+[*]
+indent_style = space
+indent_size = 4
+end_of_line = lf
+charset = utf-8
+trim_trailing_whitespace = true
+insert_final_newline = true
+
+[*.cs]
+# Language style baselines
+csharp_style_namespace_declarations = file_scoped:warning
+csharp_using_directive_placement = outside_namespace:warning
+dotnet_sort_system_directives_first = true
+
+# High-signal correctness, security, and API-contract gates
+dotnet_diagnostic.RS0030.severity = error
+dotnet_diagnostic.RS0016.severity = error
+dotnet_diagnostic.RS0017.severity = error
+dotnet_diagnostic.RS0037.severity = warning
+dotnet_diagnostic.VSTHRD002.severity = error
+dotnet_diagnostic.VSTHRD100.severity = error
+dotnet_diagnostic.VSTHRD110.severity = error
+dotnet_diagnostic.MA0009.severity = error
+dotnet_diagnostic.MA0040.severity = warning
+dotnet_diagnostic.MA0074.severity = error
+dotnet_diagnostic.CA2100.severity = error
+dotnet_diagnostic.CA5350.severity = error
+
+[*.g.cs]
+generated_code = true
+
+[*.generated.cs]
+generated_code = true

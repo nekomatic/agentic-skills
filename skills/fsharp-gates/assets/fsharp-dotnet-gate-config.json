@@ -1,0 +1,5 @@
+{
+  "schema": "fsharp-dotnet-gates/v1",
+  "notes": "Keep disabledRules empty by default. Never suppress FSH001 (post-.NET 10 TFM cap) or FSH003 (untimeouted regex routes).",
+  "disabledRules": []
+}

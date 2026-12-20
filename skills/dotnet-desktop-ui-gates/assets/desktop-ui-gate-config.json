@@ -1,0 +1,5 @@
+{
+  "schema": "dotnet-desktop-ui-gates/v1",
+  "notes": "Keep disabledRules empty by default. Only disable a rule with a documented rationale for framework-mandated exceptions.",
+  "disabledRules": []
+}

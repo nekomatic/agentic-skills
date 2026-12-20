@@ -1,0 +1,5 @@
+{
+  "schema": "jvm-web-data-and-security-gates/v1",
+  "notes": "Keep disabledRules empty by default. Never suppress JWD001 (plaintext gRPC / overrideAuthority), JWD002 (Jackson default typing RCE), or JWD004 (Flyway clean enabled).",
+  "disabledRules": []
+}

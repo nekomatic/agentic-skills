@@ -1,0 +1,21 @@
+# Layer-1 ASP.NET Core Analyzer Severity Rules (<= .NET 10)
+root = true
+
+[*.cs]
+# ASP.NET Core routing, model binding & middleware analyzers
+dotnet_diagnostic.ASP0000.severity = warning
+dotnet_diagnostic.ASP0014.severity = warning
+dotnet_diagnostic.ASP0016.severity = error
+dotnet_diagnostic.ASP0018.severity = warning
+dotnet_diagnostic.ASP0019.severity = error
+dotnet_diagnostic.ASP0022.severity = error
+dotnet_diagnostic.ASP0023.severity = error
+dotnet_diagnostic.ASP0024.severity = error
+dotnet_diagnostic.ASP0025.severity = warning
+
+# .NET 10 obsolete ForwardedHeadersOptions.KnownNetworks
+dotnet_diagnostic.ASPDEPR005.severity = error
+
+# Native AOT & trimming readiness (enable for AOT services)
+dotnet_diagnostic.IL2026.severity = warning
+dotnet_diagnostic.IL3050.severity = warning

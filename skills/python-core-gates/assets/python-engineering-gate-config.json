@@ -1,0 +1,5 @@
+{
+  "schema": "python-engineering-gates/v1",
+  "notes": "Keep disabledRules empty by default. Never suppress PYE001 (eval/exec/pickle/shell=True) or PYE005 (unattended ruff --unsafe-fixes) in CI.",
+  "disabledRules": []
+}

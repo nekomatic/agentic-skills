@@ -1,0 +1,19 @@
+{
+  "RealtimeLimits": {
+    "SignalR": {
+      "MaximumReceiveMessageSizeBytes": 65536,
+      "KeepAliveIntervalSeconds": 15,
+      "ClientTimeoutIntervalSeconds": 30,
+      "MaximumParallelInvocationsPerClient": 2
+    },
+    "Grpc": {
+      "MaxReceiveMessageSizeBytes": 4194304,
+      "MaxSendMessageSizeBytes": 4194304,
+      "DefaultDeadlineSeconds": 15
+    },
+    "WebSockets": {
+      "KeepAliveIntervalSeconds": 20,
+      "MaxMessageBytes": 65536
+    }
+  }
+}

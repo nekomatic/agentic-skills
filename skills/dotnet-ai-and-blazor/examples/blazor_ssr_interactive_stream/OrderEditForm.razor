@@ -1,0 +1,42 @@
+@page "/orders/new"
+@using System.ComponentModel.DataAnnotations
+
+<h3>Create Order</h3>
+
+<EditForm Model="Form" FormName="CreateOrder" OnValidSubmit="HandleValidSubmitAsync" Enhance>
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <label for="orderCode">Order code</label>
+    <InputText id="orderCode" @bind-Value="Form.OrderCode" />
+
+    <button type="submit">Submit</button>
+</EditForm>
+
+@if (_savedCode is not null)
+{
+    <p>Submitted order @_savedCode.</p>
+}
+
+@code {
+    [SupplyParameterFromForm(FormName = "CreateOrder")]
+    private OrderFormModel Form { get; set; } = new();
+
+    private string? _savedCode;
+
+    private Task HandleValidSubmitAsync()
+    {
+        var command = new CreateOrderCommand(Form.OrderCode.Trim());
+        _savedCode = command.OrderCode;
+        return Task.CompletedTask;
+    }
+
+    private sealed class OrderFormModel
+    {
+        [Required]
+        [StringLength(24, MinimumLength = 4)]
+        public string OrderCode { get; set; } = string.Empty;
+    }
+
+    private sealed record CreateOrderCommand(string OrderCode);
+}

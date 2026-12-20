@@ -1,0 +1,17 @@
+// Minimal Graphviz DOT example using Policy 2 contrast-safe palette.
+digraph DependencyCore {
+  rankdir=LR;
+  node [shape=box, style="filled,solid", fontname="sans-serif", fontcolor="#0F172A", penwidth=2.0];
+  edge [color="#6E7D8F", penwidth=1.5, fontname="sans-serif", fontcolor="#0F172A"];
+
+  Api     [label="API Gateway",     fillcolor="#88C0F0", color="#164E94", penwidth=2.5];
+  Service [label="Order Service",   fillcolor="#7CA3CA", color="#365F8A"];
+  Queue   [label="Event Broker",    fillcolor="#A596CA", color="#5A4982"];
+  Db      [label="Primary DB",      shape=cylinder, fillcolor="#94A0B0", color="#475569"];
+  Alert   [label="DLQ Monitor",     fillcolor="#F5A3A8", color="#8F1D2C", penwidth=2.5];
+
+  Api -> Service [color="#1F7AE0", penwidth=2.5];
+  Service -> Db;
+  Service -> Queue;
+  Queue -> Alert [color="#CF515D", penwidth=2.5, label="poison"];
+}

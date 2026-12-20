@@ -1,0 +1,5 @@
+#nullable enable
+Example.Contracts.OrderId
+Example.Contracts.OrderId.Value.get -> System.Guid
+Example.Contracts.IOrderReader
+Example.Contracts.IOrderReader.GetByIdAsync(Example.Contracts.OrderId id, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<Example.Contracts.OrderSummary?>

@@ -1,0 +1,5 @@
+{
+  "schema": "visualstudio-ide-csharp-extensions-gates/v1",
+  "notes": "Keep disabledRules empty by default. Strictly Visual Studio IDE (Pro/Community/Enterprise) C# extensions. Never suppress VSE001 (post-.NET 10 TFM cap) or VSE002 (UI-thread blocking).",
+  "disabledRules": []
+}

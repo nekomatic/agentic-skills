@@ -1,0 +1,10 @@
+# Layer-1 HttpClient & Async Hygiene Analyzer Rules (<= .NET 10)
+root = true
+
+[*.cs]
+# Encourage CancellationToken forwarding & avoid sync-over-async HTTP waits
+dotnet_diagnostic.CA2016.severity = warning
+dotnet_diagnostic.CA2024.severity = warning
+dotnet_diagnostic.CA1054.severity = suggestion
+dotnet_diagnostic.MA0040.severity = warning
+dotnet_diagnostic.VSTHRD002.severity = error

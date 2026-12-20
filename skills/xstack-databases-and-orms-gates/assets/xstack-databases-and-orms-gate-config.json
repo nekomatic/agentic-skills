@@ -1,0 +1,5 @@
+{
+  "schema": "xstack-databases-and-orms-gates/v1",
+  "notes": "Keep disabledRules empty by default. Never suppress XDB001 (SQL/Cypher/$where injection) or XDB002 (post-.NET 10 TFM cap).",
+  "disabledRules": []
+}

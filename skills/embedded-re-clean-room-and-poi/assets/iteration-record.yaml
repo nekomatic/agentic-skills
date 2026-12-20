@@ -1,0 +1,41 @@
+# Loop 2 Per-Iteration Record
+# Write this record BEFORE applying any edit for the next iteration.
+
+hypothesis_id: "H-01"
+iteration: 1
+timestamp_utc: "2026-11-18T00:00:00Z"
+harness: "DualCpuDiagnosticSession"   # DualCpuDiagnosticSession | DiagnosticDebuggerHost | DebuggerTests
+zero_edits_since_previous: false
+
+execution:
+  max_cycles: 16000000
+  ending_master_cycle: 0
+  cpu107_spin_pc: null
+  cpu118_spin_pc: null
+
+snapshot_diff:
+  baseline_snapshot_id: 1
+  target_snapshot_id: 2
+  is_dpram_mirror_in_sync: true
+  is_barcode_mirror_in_sync: true
+  unmapped_accesses: []               # { cpu_id, pc, address, is_write, size_bytes, value, master_cycle }
+  undescribed_mutations: []           # { perspective, backing_region, gap_category, start_address, end_address, byte_length, nearest_lower_symbol, nearest_upper_symbol }
+
+predictions:
+  - poi_id: "<POI_ID>"
+    marker: "<Marker_Name>"
+    observable: "<Perspective-explicit observable>"
+    expected: "<expected>"
+    actual: "<observed>"
+    passed: false
+
+negative_control:
+  description: "<negative control description>"
+  passed: true
+
+triage:
+  divergence_class: "NONE"            # NONE | D-REACH | D-OBS | D-EMU | D-MAP | D-HYP | D-TOOL | D-IRR
+  root_cause_note: ""
+  corrective_action: ""
+  edits_applied: []                   # files edited AFTER recording this observation
+  discovered_hypotheses: []

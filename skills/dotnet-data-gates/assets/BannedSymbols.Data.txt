@@ -1,0 +1,3 @@
+# BannedSymbols.Data.txt -- Layer-1 Microsoft.CodeAnalysis.BannedApiAnalyzers (<= .NET 10)
+M:Microsoft.EntityFrameworkCore.RelationalQueryableExtensions.FromSqlRaw``1(System.Linq.IQueryable{``0},System.String,System.Object[]);Use parameterized FromSql() or FromSqlInterpolated() instead of FromSqlRaw().
+P:Newtonsoft.Json.JsonSerializerSettings.TypeNameHandling;Risk of arbitrary type instantiation (RCE). Use System.Text.Json polymorphism.

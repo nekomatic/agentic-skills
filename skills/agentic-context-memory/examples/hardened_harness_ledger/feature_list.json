@@ -1,0 +1,16 @@
+[
+  {
+    "id": "F-01",
+    "category": "security",
+    "description": "Reject Windows NTFS ADS colons, reserved device names, trailing dots, and UNC roots.",
+    "verify": "uv run pytest tests/test_boundaries.py -k test_ntfs_containment",
+    "passes": false
+  },
+  {
+    "id": "F-02",
+    "category": "limits",
+    "description": "Clamp diagnostic box output to width 100 and 1000 rows.",
+    "verify": "uv run pytest tests/test_boundaries.py -k test_box_bounds",
+    "passes": false
+  }
+]

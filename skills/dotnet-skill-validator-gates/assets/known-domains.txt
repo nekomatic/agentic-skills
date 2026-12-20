@@ -1,0 +1,16 @@
+# Known external documentation domains for Agent Skills (HTTPS only)
+agentskills.io
+agents.md
+learn.microsoft.com
+github.com/dotnet
+github.com/microsoft
+github.com/agentskills
+dot.net
+www.nuget.org
+api.nuget.org
+developers.google.com
+google.github.io
+www.w3.org
+arxiv.org
+openreview.net
+vale.sh

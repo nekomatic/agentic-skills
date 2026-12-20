@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "local-lint": {
+      "command": "uv",
+      "args": ["run", "python", "${CLAUDE_PLUGIN_ROOT}/scripts/lint_mcp.py"],
+      "env": {}
+    }
+  }
+}

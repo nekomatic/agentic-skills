@@ -1,0 +1,5 @@
+{
+  "schema": "pl-compilers-vms-gates/v1",
+  "notes": "Keep disabledRules empty by default. Never suppress PLC003 (uncanonicalized NaN-boxing) or PLC004 (unverified bytecode / unmasked register ordinals) on untrusted inputs.",
+  "disabledRules": []
+}

@@ -1,0 +1,12 @@
+---
+description: Python source conventions for src/
+globs:
+  - "src/**/*.py"
+alwaysApply: false
+---
+
+# Python Rules
+
+- Use `uv run` for all Python invocations; never modify system Python.
+- Keep functions typed and return explicit result objects across module edges.
+- Run `uv run ruff check src/` before finishing edits.

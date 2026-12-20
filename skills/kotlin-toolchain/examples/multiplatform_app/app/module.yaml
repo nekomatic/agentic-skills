@@ -1,0 +1,13 @@
+product: jvm/app
+
+apply:
+  - //common.module-template.yaml
+
+plugins:
+  version-stamp:
+    enabled: true
+    channel: "stable"
+
+settings:
+  jvm:
+    mainClass: com.example.app.MainKt

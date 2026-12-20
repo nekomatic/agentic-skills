@@ -1,0 +1,12 @@
+# Baseline .NET + Agentic Workspace .gitignore
+bin/
+obj/
+.vs/
+.temp/
+*.user
+*.suo
+.env
+.env.*
+*.pfx
+*.key
+global_config.env

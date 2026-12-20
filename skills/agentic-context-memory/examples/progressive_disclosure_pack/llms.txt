@@ -1,0 +1,10 @@
+# Example Service Reference Index
+
+> Curated engineering guides for automated agents (UTF-8 without BOM).
+
+## Architecture & Operations
+- [Service Overview](https://example.com/overview.md): Component boundaries and invariants.
+- [Runbook](https://example.com/runbook.md): Deployment, rollback, and alert triage.
+
+## Verification
+- [Test Matrix](https://example.com/testing.md): Deterministic single-test and CI commands.

@@ -1,0 +1,8 @@
+{
+  "schema": "agentic-harness-plugins-gates/v1",
+  "notes": "Keep disabledRules empty by default. Never suppress PLG004 (unredacted secrets) or PLG008 (remote curl-pipe/iex installs).",
+  "maxAlwaysOnRuleBytes": 8192,
+  "maxMcpServers": 20,
+  "maxMcpTools": 40,
+  "disabledRules": []
+}

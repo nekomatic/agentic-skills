@@ -1,0 +1,10 @@
+# Layer-1 Parser Safety & ReDoS Analyzer Rules (<= .NET 10)
+root = true
+
+[*.cs]
+# Enforce Regex match timeouts (Meziantou MA0009) & generated regexes (SYSLIB1045)
+dotnet_diagnostic.MA0009.severity = error
+dotnet_diagnostic.SYSLIB1045.severity = warning
+
+# Guard overflow & integer arithmetic in framing code
+dotnet_diagnostic.CA2014.severity = error

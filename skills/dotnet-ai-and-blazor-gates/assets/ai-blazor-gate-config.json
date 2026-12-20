@@ -1,0 +1,5 @@
+{
+  "schema": "dotnet-ai-and-blazor-gates/v1",
+  "notes": "Keep disabledRules empty by default. Never disable AIB001 (PII telemetry) or AIB004 (XSS) in production.",
+  "disabledRules": []
+}

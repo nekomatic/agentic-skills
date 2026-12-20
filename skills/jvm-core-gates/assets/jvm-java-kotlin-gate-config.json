@@ -1,0 +1,5 @@
+{
+  "schema": "jvm-java-kotlin-gates/v1",
+  "notes": "Keep disabledRules empty by default. Never suppress JVM001 (Actuator permitAll) in production deployments.",
+  "disabledRules": []
+}

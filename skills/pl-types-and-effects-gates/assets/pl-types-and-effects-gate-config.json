@@ -1,0 +1,5 @@
+{
+  "schema": "pl-types-and-effects-gates/v1",
+  "notes": "Keep disabledRules empty by default. Never suppress PLT002 on replayed durable workflows or PLT003 on multi-target FP8 kernels without documented sign-off.",
+  "disabledRules": []
+}

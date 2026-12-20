@@ -1,0 +1,5 @@
+{
+  "schema": "dotnet-systems-interop-gates/v1",
+  "notes": "Keep disabledRules empty by default. Suppress only documented non-Windows or interop-mandated exceptions.",
+  "disabledRules": []
+}

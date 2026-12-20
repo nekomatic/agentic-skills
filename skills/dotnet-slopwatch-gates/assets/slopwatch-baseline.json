@@ -1,0 +1,5 @@
+{
+  "schema": "dotnet-slopwatch-baseline/v1",
+  "notes": "Record only time-bounded legacy exceptions by exact rule ID and POSIX relative file path. Never suppress new PR shortcuts.",
+  "allow": []
+}

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CommandTable xmlns="http://schemas.microsoft.com/VisualStudio/2005-10-18/CommandTable"
+              xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <Extern href="stdidcmd.h" />
+  <Extern href="vsshlids.h" />
+  <Include href="KnownImageIds.vsct" />
+  <Include href="VSGlobals.vsct" />
+
+  <Commands package="SummaryExtension">
+    <Groups>
+      <Group guid="SummaryExtension" id="SummaryGroup" priority="0x0600">
+        <Parent guid="VSMainMenu" id="Extensions.DefaultGroup" />
+      </Group>
+    </Groups>
+
+    <Buttons>
+      <Button guid="SummaryExtension" id="ShowSummaryCommand" priority="0x0100" type="Button">
+        <Parent guid="SummaryExtension" id="SummaryGroup" />
+        <Icon guid="ImageCatalogGuid" id="StatusInformation" />
+        <CommandFlag>IconIsMoniker</CommandFlag>
+        <CommandFlag>DynamicVisibility</CommandFlag>
+        <Strings>
+          <ButtonText>Show Summary Count</ButtonText>
+        </Strings>
+      </Button>
+    </Buttons>
+  </Commands>
+
+  <Symbols>
+    <GuidSymbol name="SummaryExtension" value="{2a4d6f80-1b3c-4e5f-9a7b-0c2d4e6f8a10}">
+      <IDSymbol name="SummaryGroup" value="0x1010" />
+      <IDSymbol name="ShowSummaryCommand" value="0x0100" />
+    </GuidSymbol>
+  </Symbols>
+</CommandTable>

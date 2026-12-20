@@ -1,0 +1,5 @@
+{
+  "schema": "xstack-web-messaging-and-di-gates/v1",
+  "notes": "Keep disabledRules empty by default. Never suppress XWM001 (Celery pickle RCE) or XWM002 (unbounded JetStream stream / missing Celery time limits).",
+  "disabledRules": []
+}

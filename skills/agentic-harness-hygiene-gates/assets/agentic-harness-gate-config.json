@@ -1,0 +1,6 @@
+{
+  "schema": "agentic-harness-hygiene-gates/v1",
+  "notes": "Keep disabledRules empty by default. Suppress AGH002/AGH006 only inside isolated disposable containers with documented security sign-off.",
+  "maxInstructionBytes": 24576,
+  "disabledRules": []
+}

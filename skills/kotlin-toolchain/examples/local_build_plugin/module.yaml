@@ -1,0 +1,12 @@
+product: jvm/amper-plugin
+
+pluginInfo:
+  id: version-stamp
+  settingsClass: com.example.stamp.Settings
+
+settings:
+  jvm:
+    jdk:
+      version: 21
+  kotlin:
+    languageVersion: 2.1

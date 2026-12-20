@@ -1,0 +1,9 @@
+product: jvm/app
+layout: maven-like
+
+apply:
+  - //common.module-template.yaml
+
+settings:
+  jvm:
+    mainClass: com.example.service.MainKt

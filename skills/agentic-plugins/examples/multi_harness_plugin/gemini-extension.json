@@ -1,0 +1,12 @@
+{
+  "name": "team-quality-plugin",
+  "version": "1.0.0",
+  "description": "Gemini CLI extension wrapper over canonical agentskills.io core.",
+  "contextFileName": "rules/AGENTS.md",
+  "mcpServers": {
+    "local-lint": {
+      "command": "uv",
+      "args": ["run", "python", "scripts/lint_mcp.py"]
+    }
+  }
+}

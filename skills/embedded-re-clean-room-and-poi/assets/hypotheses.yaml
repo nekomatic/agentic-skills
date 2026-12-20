@@ -1,0 +1,42 @@
+# Ordered Hypothesis Queue (Loop 0)
+# Validate all poi_id / marker names against firmware-mod/cpu-107-mod & cpu-118-mod POI catalogs (or read-only firmware-port/cpu-107-port & cpu-118-port) before Loop 1.
+# Use explicit memory perspectives: Cpu107Mem* | Cpu118Mem* | SharedDpram* | SharedActuators* | SharedBarcode* | ViewModel | Device
+
+investigation_slug: "<yyyymmdd>-<slug>"
+chassis_preset: "Betacam_2Vtr_6Bin"
+
+hypotheses:
+  - id: H-01
+    title: "<concise hardware/firmware claim>"
+    depends_on: []
+    source:
+      kind: firmware        # firmware | manual | operator | prior | emulator
+      ref: "<file:line, manual section, or POI ID>"
+    mq:
+      trigger: "<MQ-1: what causes this code/sequence to run?>"
+      inputs: "<MQ-2: perspective-explicit inputs read>"
+      mutations: "<MQ-3: perspective-explicit memory/device/ViewModel mutations>"
+      reachability: "<MQ-4: condition under which path executes vs skips>"
+    preconditions:
+      chassis_preset: "Betacam_2Vtr_6Bin"
+      initial_carriage: "bottom_left"
+      cassettes: ["0x1001", "0x1004", "0x1012"]
+      door_closed: true
+      stimuli: []
+      max_cycles: 16000000
+    predictions:
+      - poi_id: "<POI_ID_TRIGGER_OR_INTERMEDIATE>"
+        marker: "<Marker_Name>"
+        observable: "Cpu118Mem16(0x00D00412)"
+        expected: "== 0x0080"
+        timing: after_instruction
+      - poi_id: "<POI_ID_OUTCOME>"
+        marker: "<Marker_Name>"
+        observable: "OperatorConsoleViewModel.RawDisplayText"
+        expected: "== 'INITIAL ' and IsDisplayBlinking == true"
+        timing: after_instruction
+    negative_control:
+      description: "<what must NOT happen when stimulus is withheld or precondition inverted>"
+      observable: "Kinematics.Elevator.CurrentStep"
+      expected: "unchanged without PushInitialCommand"
+    verdict: PENDING

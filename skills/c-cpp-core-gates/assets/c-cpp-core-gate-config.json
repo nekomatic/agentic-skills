@@ -1,0 +1,5 @@
+{
+  "schema": "c-cpp-core-gates/v1",
+  "notes": "Keep disabledRules empty by default. Never suppress CCP001 (uv_close UAF) or CCP004 (dangling string_view/Span).",
+  "disabledRules": []
+}

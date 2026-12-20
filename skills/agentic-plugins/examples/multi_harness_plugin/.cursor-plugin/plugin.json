@@ -1,0 +1,7 @@
+{
+  "name": "team-quality-plugin",
+  "version": "1.0.0",
+  "description": "Cursor wrapper over canonical agentskills.io core.",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

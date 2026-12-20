@@ -1,0 +1,6 @@
+# BannedSymbols.Security.txt -- Layer-1 Microsoft.CodeAnalysis.BannedApiAnalyzers (<= .NET 10)
+T:System.Runtime.Serialization.Formatters.Binary.BinaryFormatter;Unsafe deserialization (RCE). Use System.Text.Json.
+M:System.Security.Cryptography.MD5.Create;Cryptographically broken. Use SHA256 or stronger.
+M:System.Security.Cryptography.SHA1.Create;Cryptographically broken for signatures. Use SHA256 or stronger.
+M:Microsoft.IdentityModel.Logging.IdentityModelEventSource.set_ShowPII(System.Boolean);Do not log PII/tokens outside isolated local debugging.
+P:System.Net.Http.HttpClientHandler.DangerousAcceptAnyServerCertificateValidator;Never bypass TLS server certificate validation.

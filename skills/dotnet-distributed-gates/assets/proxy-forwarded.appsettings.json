@@ -1,0 +1,14 @@
+{
+  "ForwardedHeaders": {
+    "KnownIPNetworks": [
+      "10.0.0.0/8"
+    ],
+    "ForwardLimit": 1,
+    "RequireHeaderSymmetry": false
+  },
+  "Redis": {
+    "Ssl": true,
+    "AbortOnConnectFail": false,
+    "KeyPrefix": "myapp:"
+  }
+}

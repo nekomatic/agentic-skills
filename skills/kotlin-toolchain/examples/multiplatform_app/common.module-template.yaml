@@ -1,0 +1,6 @@
+settings:
+  jvm:
+    jdk:
+      version: 21
+  kotlin:
+    languageVersion: 2.1

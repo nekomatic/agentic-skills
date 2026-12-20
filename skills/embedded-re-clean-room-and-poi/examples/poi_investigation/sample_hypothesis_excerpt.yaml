@@ -1,0 +1,28 @@
+# Minimal perspective-explicit dual-CPU POI hypothesis excerpt.
+id: H-01
+title: "Cold boot triggers blinking INITIAL prompt without operator press"
+depends_on: []
+source:
+  kind: firmware
+  ref: "CPU118_MBOX_REQUEST_INITIAL_BLINK"
+preconditions:
+  chassis_preset: "Betacam_2Vtr_6Bin"
+  door_closed: true
+  stimuli: []
+  max_cycles: 16000000
+predictions:
+  - poi_id: CPU118_MBOX_COLD_BOOT_HANDSHAKE
+    marker: Handshake_Complete
+    observable: "Cpu118Mem16(0x00D00412)"
+    expected: "== 0x0080"
+    timing: after_instruction
+  - poi_id: CPU107_PANEL_COMMIT_VFD
+    marker: Vfd_Commit_Exit
+    observable: "OperatorConsoleViewModel.RawDisplayText"
+    expected: "== 'INITIAL '"
+    timing: after_instruction
+negative_control:
+  description: "Without PushInitialCommand, carriage axes remain motionless"
+  observable: "Kinematics.Elevator.CurrentStep"
+  expected: "unchanged"
+verdict: PENDING

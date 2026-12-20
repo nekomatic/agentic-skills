@@ -1,0 +1,116 @@
+---
+name: verify-changes
+description: >
+ Select and execute the exact Gradle tasks required after editing Kotlin
+ source, build logic, API surface, or docs using gradlew-logged.sh for full
+ captured output and parallel cache isolation.
+ USE FOR: running jvmTest, allTests, ktlintCheck, apiCheck, integrationTest,
+ or generateApiDocs before committing or pushing.
+ DO NOT USE FOR: updating semantic version strings, drafting GitHub release
+ notes, or triggering remote Maven Central uploads.
+---
+
+# Verify Changes
+
+## What to Run
+
+| Changed Area | Tasks to Run |
+|---|---|
+| `example-lib-core` internals (`private` / `internal`) | `jvmTest` -> finish with `build` |
+<!-- @bootup:if integration-test -->
+| Added or changed public API | Above + `apiCheck` (on failure, run `apiDump` and review `*.api` diffs) + `-p integrationTest test` |
+<!-- @bootup:end -->
+<!-- @bootup:if !integration-test -->
+| Added or changed public API | Above + `apiCheck` (on failure, run `apiDump` and review `*.api` diffs) |
+<!-- @bootup:end -->
+<!-- @bootup:if integration-test -->
+| Added or removed `@InternalExampleLibApi` / `@ExperimentalExampleLibApi` | Same as above; opt-in walls are only visible in `integrationTest` |
+<!-- @bootup:end -->
+<!-- @bootup:if !integration-test -->
+| Added or removed `@InternalExampleLibApi` / `@ExperimentalExampleLibApi` | Same as above |
+<!-- @bootup:end -->
+| `expect` / `actual` or platform-specific code | `allTests` (or the relevant `<target>Test`) |
+<!-- @bootup:if integration-test -->
+| `build-logic/`, `gradle/libs.versions.toml`, `*.gradle.kts` | `help` -> `build` -> `-p integrationTest test` -> `publishToMavenLocal` |
+<!-- @bootup:end -->
+<!-- @bootup:if !integration-test -->
+| `build-logic/`, `gradle/libs.versions.toml`, `*.gradle.kts` | `help` -> `build` -> `publishToMavenLocal` |
+<!-- @bootup:end -->
+| KDoc only | `generateApiDocs` (verify Dokka does not warn or fail) |
+<!-- @bootup:if docs-site -->
+| `docs/` (Astro site) only | `cd docs && pnpm build`; Gradle not needed |
+<!-- @bootup:end -->
+| `README*.md` / `CLAUDE.md` / `.claude/**` only | No build needed; verify README en/ja stay in sync (`.claude/rules/markdown.md`) |
+
+Before pushing, always pass `ktlintCheck` (format with `ktlintFormat`). From
+the IDE, run the `prepare push` config (`apiDump ktlintFormat`).
+
+## Matching CI
+
+Equivalent to what `.github/workflows/ci.yml` runs on `pull_request` (if these
+pass locally, CI will generally pass as well):
+
+```bash
+./gradlew ktlintCheck apiCheck
+./gradlew allTests
+./gradlew publishToMavenLocal
+# @bootup:if integration-test
+./gradlew -p integrationTest test
+# @bootup:end
+# @bootup:if docs-site
+(cd docs && pnpm install --frozen-lockfile && pnpm build)
+# @bootup:end
+```
+
+Tests for Apple targets (iOS, etc.) run only on macOS. Skipping them on Linux
+or macOS without Xcode is expected.
+
+## What You Do Not Need to Test
+
+<!-- @bootup:if docs-site -->
+- **`docs/` build** -- unnecessary if you only edited Kotlin code. Check KDoc
+ rendering with `generateApiDocs`.
+<!-- @bootup:end -->
+- **All target tests** -- if you only touched pure logic in `commonMain`,
+ `jvmTest` is enough. Run `allTests` only when touching `expect` / `actual`
+ or platform-specific code.
+- **Publishing to Maven Central** -- stop at `publishToMavenLocal` locally.
+ Production publishing happens via GitHub Release.
+
+## Execution Discipline
+
+Run Gradle through `scripts/gradlew-logged.sh`. **Execute the script as-is
+without reading, rewriting, or reimplementing it.** It saves full output to
+`.local/tmp/<timestamp>-<name>-<task>.log` and prints `LOG <path>` and
+`EXIT <code>` at the end.
+
+```bash .claude/skills/verify-changes/scripts/gradlew-logged.sh -- jvmTest
+bash .claude/skills/verify-changes/scripts/gradlew-logged.sh -- ktlintCheck apiCheck --continue
+# @bootup:if integration-test
+bash .claude/skills/verify-changes/scripts/gradlew-logged.sh --project integrationTest -- test
+# @bootup:end
+```
+
+- When exit code is non-zero, read the `LOG` file to diagnose the failure. Do
+ not slice carelessly with `grep` / `tail` and miss the critical line.
+- **When multiple agents run Gradle in parallel, pass distinct `--name`
+ values.** That isolates `--project-cache-dir` under
+ `.local/tmp/gradle-cache/<name>` to avoid cache lock contention (`build/`
+ outputs are still shared, so avoid running the same module concurrently).
+<!-- @bootup:if integration-test -->
+- `integrationTest` builds the root project via `includeBuild("../")`, so do
+ not run it in parallel with root Gradle tasks.
+<!-- @bootup:end -->
+
+## Inspecting Diffs
+
+```bash
+git status --short
+git diff --stat
+```
+
+Untracked files do not appear in `git diff`. Always pair it with
+`git status --short` so newly generated `api/*.api` files are not misread as
+"no diff".
+
+Do not commit `.local/`.

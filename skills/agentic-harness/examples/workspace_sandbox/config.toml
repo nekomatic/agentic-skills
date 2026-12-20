@@ -1,0 +1,8 @@
+# Default-closed dual-axis sandbox configuration
+sandbox_mode = "workspace-write"
+approval_policy = "on-request"
+trusted_folders = true
+
+[sandbox_workspace_write]
+network_access = false
+writable_roots = []

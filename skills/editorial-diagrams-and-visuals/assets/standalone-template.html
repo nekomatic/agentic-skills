@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Wireframe Template</title>
+  <link rel="stylesheet" href="wireframe.css">
+</head>
+<body>
+  <section data-view="MainWindow" data-layout="col">
+    <div data-layout="row" data-align="between">
+      <button type="button">New</button>
+      <input type="text" placeholder="Search..." class="elastic">
+      <button type="button">Run</button>
+    </div>
+    <div data-layout="row" data-valign="stretch" class="elastic">
+      <article data-component="SidebarNav" class="fixed" style="width: 240px;" data-layout="col">
+        <fieldset>
+          <legend>Targets</legend>
+          <select size="6" class="elastic">
+            <option>Item A</option>
+            <option>Item B</option>
+          </select>
+        </fieldset>
+      </article>
+      <article data-component="DetailPane" class="elastic" data-layout="col">
+        <fieldset class="elastic" data-layout="col">
+          <legend>Status</legend>
+          <output>READY</output>
+          <progress value="60" max="100"></progress>
+        </fieldset>
+      </article>
+    </div>
+  </section>
+</body>
+</html>

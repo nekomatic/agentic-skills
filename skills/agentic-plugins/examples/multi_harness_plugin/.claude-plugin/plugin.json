@@ -1,0 +1,8 @@
+{
+  "name": "team-quality-plugin",
+  "version": "1.0.0",
+  "description": "Claude Code wrapper over canonical agentskills.io core.",
+  "skills": "./skills/",
+  "hooks": "./hooks/hooks.json",
+  "mcpServers": "./.mcp.json"
+}

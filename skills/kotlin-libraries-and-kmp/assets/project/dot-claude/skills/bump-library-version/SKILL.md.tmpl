@@ -1,0 +1,109 @@
+---
+name: bump-library-version
+description: >
+ Increment the semantic version of example-lib using gradle/libs.versions.toml
+ as the single source of truth via scripts/bump-version.sh, updating allowlisted
+ Maven coordinates and flagging stray occurrences with a defensive grep.
+ USE FOR: patch, minor, major, or prerelease version increments and safe
+ downgrade checks before tagging.
+ DO NOT USE FOR: editing third-party dependency versions, writing changelog
+ prose, or running test suites.
+---
+
+# Bump Library Version
+
+Increment the version of example-lib (`<group-id>:example-lib-*`).
+
+Deterministic work (rewriting and leftover detection) is handled by
+`scripts/bump-version.sh`. **Run the script as-is without reading, rewriting,
+or reimplementing it.** Your job is only to: pick the target version, triage
+`REVIEW` lines, and inspect the diff before committing.
+
+## Step 1. Decide the Target Version
+
+```bash
+grep -E '^example-lib[[:space:]]*=' gradle/libs.versions.toml
+```
+
+Determine the target from the user's request:
+
+| Request | Target (when current is `0.1.5`) |
+|---|---|
+| "set to 0.1.6" | `0.1.6` |
+| "next patch" | `0.1.6` |
+| "minor bump" | `0.2.0` |
+| "major bump" / "1.0" | `1.0.0` |
+| "alpha / beta / rc" | Match the format of prior releases (`1.0.0-alpha01` / `1.0.0-beta.1`, etc.); ask if unsure |
+
+If ambiguous, **ask** rather than guessing. Inspect prior formats with
+`gh release list --limit 5`.
+
+## Step 2. Preview with dry-run
+
+```bash .claude/skills/bump-library-version/scripts/bump-version.sh <version> --dry-run
+```
+
+Prints the files and replacement counts planned. Confirmation is optional
+(show it for visibility).
+
+## Step 3. Execute
+
+```bash .claude/skills/bump-library-version/scripts/bump-version.sh <version>
+```
+
+- Ending with `OK...` means success. On `ERROR:`, follow the message
+ (version format, catalog key, or downgrade guard).
+- Each `REVIEW <file>:<line>:<text>` line is a **remaining occurrence of the
+ old version outside the allowlist**. Triage line by line:
+ - This library's version (sample build script, embedded docs snippet, etc.) ->
+ update manually and add the file to the script's `allowlist` so future
+ runs handle it automatically.
+ - Unrelated (another library happens to share the same version) -> leave as-is.
+
+## Step 4. Sanity Check
+
+```bash
+./gradlew logVersion -q
+# @bootup:if integration-test
+./gradlew -p integrationTest help -q
+# @bootup:end
+```
+
+Confirm the new version prints and configuration succeeds. If it fails, do not
+commit; report to the user.
+
+## Step 5. Inspect Diff and Commit
+
+```bash
+git diff
+```
+
+Confirm only the intended files and lines changed, then commit:
+
+```bash
+git add gradle/libs.versions.toml <changed-files>
+git commit -m "chore(release): bump to <version>"
+```
+
+**Do not push.** The user decides when to push and publish the GitHub Release
+(which triggers `publish.yml` to Maven Central). Stop after committing and
+note that publishing a GitHub Release tagged `v<version>` will trigger the
+publish workflow. Draft release notes with `release-note`.
+
+## Do Not Touch
+
+- Third-party dependency versions (Kotlin / kotest / Dokka, etc.) -- edit the
+ catalog directly for those.
+- `api/*.api`, lockfiles, `docs/public/api-docs/` (generated files).
+- `.local/**`.
+
+## FAQ
+
+- **Target equals current version** -> the script prints `OK already at` and
+ makes no changes.
+- **Target is older than current version** -> the script stops. Published Maven
+ Central versions cannot be retracted; pass `--allow-downgrade` only with
+ explicit user confirmation.
+- **README still shows `<example-lib-version>`** -> expected. The README Setup
+ section uses a placeholder plus a Maven Central badge instead of a literal
+ version.

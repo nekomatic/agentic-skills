@@ -1,0 +1,23 @@
+# Exclude all directories starting with '.' (.repos, .research, .temp, .workspace-activity, .agents, .idea, .vs, etc.)
+.*/
+# Keep example plugin/rule dot-directories inside tracked deliverable skills
+!/skills/*/examples/**/.claude-plugin/
+!/skills/*/examples/**/.cursor/
+!/skills/*/examples/**/.cursor-plugin/
+
+# Workspace-local agent instructions (root only; keep example AGENTS.md under skills/)
+/AGENTS.md
+
+# Environment & secrets
+.env
+*.env.local
+
+# Python caches
+__pycache__/
+*.pyc
+
+# .NET build & IDE artifacts
+bin/
+obj/
+*.user
+*.suo

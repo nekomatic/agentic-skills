@@ -1,0 +1,5 @@
+{
+  "schema": "jvm-messaging-testing-and-ai-gates/v1",
+  "notes": "Keep disabledRules empty by default. Never suppress JMT001 (Kafka auto-commit) or JMT002 (non-deterministic Temporal workflows).",
+  "disabledRules": []
+}

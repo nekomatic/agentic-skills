@@ -1,0 +1,182 @@
+# /// script
+# requires-python = ">=3.11"
+# dependencies = []
+# ///
+"""Static gate scanner for Roslyn analyzer configs and suppressions (<= .NET 10).
+
+Read-only: never compiles or executes target repository code or build-time analyzers.
+Exit codes: 0 = pass, 1 = findings reported, 2 = usage/input error.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+SKIP_DIRS = {".git", "bin", "obj", "node_modules", ".temp", ".vs"}
+
+PRAGMA_BROAD = re.compile(r"#pragma\s+warning\s+disable\s+(IL2026|IL3050|VSTHRD\d+|RS0030)\b")
+NULL_FORGIVING = re.compile(r"\bnull!|\b[A-Za-z_]\w*!\.")
+
+
+def scan_dir(target: Path) -> list[dict[str, object]]:
+    findings: list[dict[str, object]] = []
+    props = target / "Directory.Build.props"
+    if not props.exists():
+        findings.append(
+            {
+                "rule": "ROS001",
+                "severity": "WARN",
+                "stage3_ref": "BP-04",
+                "file": "Directory.Build.props",
+                "line": 1,
+                "message": "Missing root Directory.Build.props for centralized analyzer & warning configuration.",
+            }
+        )
+    else:
+        text = props.read_text(encoding="utf-8-sig", errors="replace")
+        if "TreatWarningsAsErrors" not in text:
+            findings.append(
+                {
+                    "rule": "ROS002",
+                    "severity": "WARN",
+                    "stage3_ref": "BP-04",
+                    "file": "Directory.Build.props",
+                    "line": 1,
+                    "message": "Directory.Build.props does not configure TreatWarningsAsErrors.",
+                }
+            )
+        if "BannedApiAnalyzers" not in text:
+            findings.append(
+                {
+                    "rule": "ROS003",
+                    "severity": "WARN",
+                    "stage3_ref": "BP-02",
+                    "file": "Directory.Build.props",
+                    "line": 1,
+                    "message": "Consider adding Microsoft.CodeAnalysis.BannedApiAnalyzers (RS0030 + BannedSymbols.txt).",
+                }
+            )
+        if "Meziantou.Analyzer" not in text and "VisualStudio.Threading.Analyzers" not in text:
+            findings.append(
+                {
+                    "rule": "ROS004",
+                    "severity": "WARN",
+                    "stage3_ref": "BP-03",
+                    "file": "Directory.Build.props",
+                    "line": 1,
+                    "message": "Neither Meziantou.Analyzer nor Microsoft.VisualStudio.Threading.Analyzers found.",
+                }
+            )
+    for path in sorted(target.rglob("*")):
+        rel_path = path.relative_to(target)
+        if any(part in SKIP_DIRS for part in rel_path.parts) or not path.is_file():
+            continue
+        if path.suffix.lower() in (".csproj", ".props"):
+            xml = path.read_text(encoding="utf-8-sig", errors="replace")
+            rel = rel_path.as_posix()
+            if "Microsoft.CodeAnalysis.FxCopAnalyzers" in xml:
+                findings.append(
+                    {
+                        "rule": "ROS005",
+                        "severity": "ERROR",
+                        "stage3_ref": "AP-03",
+                        "file": rel,
+                        "line": 1,
+                        "message": "Deprecated FxCopAnalyzers referenced; use built-in .NET SDK analyzers (EnableNETAnalyzers).",
+                    }
+                )
+            if re.search(r"<NoWarn>[^<]*(IL2026|IL3050|VSTHRD)", xml):
+                findings.append(
+                    {
+                        "rule": "ROS006",
+                        "severity": "ERROR",
+                        "stage3_ref": "AP-04",
+                        "file": rel,
+                        "line": 1,
+                        "message": "Project-wide <NoWarn> silences critical AOT or threading diagnostics (IL2026/IL3050/VSTHRD).",
+                    }
+                )
+            if path.suffix.lower() == ".csproj" and ("Microsoft.CodeAnalysis.CSharp" in xml and "netstandard2.0" in xml):
+                if "IsRoslynComponent" not in xml or "EnforceExtendedAnalyzerRules" not in xml:
+                    findings.append(
+                        {
+                            "rule": "ROS008",
+                            "severity": "WARN",
+                            "stage3_ref": "BP-07",
+                            "file": rel,
+                            "line": 1,
+                            "message": "Analyzer/generator project should set <IsRoslynComponent>true</IsRoslynComponent> and <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules> (RS1036).",
+                        }
+                    )
+        elif path.suffix.lower() == ".cs":
+            text = path.read_text(encoding="utf-8-sig", errors="replace")
+            rel = rel_path.as_posix()
+            if path.name.lower().endswith(".g.cs") and not re.search(r"//\s*<auto-generated", text):
+                findings.append(
+                    {
+                        "rule": "ROS009",
+                        "severity": "WARN",
+                        "stage3_ref": "AP-05",
+                        "file": rel,
+                        "line": 1,
+                        "message": "Committed *.g.cs file lacks // <auto-generated> header; confirm it is not hand-edited generator output.",
+                    }
+                )
+            for match in PRAGMA_BROAD.finditer(text):
+                findings.append(
+                    {
+                        "rule": "ROS007",
+                        "severity": "WARN",
+                        "stage3_ref": "AP-04",
+                        "file": rel,
+                        "line": text.count("\n", 0, match.start()) + 1,
+                        "message": f"Suppression pragma disables `{match.group(1)}`; verify tight scope and justification.",
+                    }
+                )
+            for match in NULL_FORGIVING.finditer(text):
+                findings.append(
+                    {
+                        "rule": "ROS010",
+                        "severity": "WARN",
+                        "stage3_ref": "BP-01",
+                        "file": rel,
+                        "line": text.count("\n", 0, match.start()) + 1,
+                        "message": "Null-forgiving operator (null!/!.) masks nullable defects; prefer TryGetValue, Option/Result, or required init.",
+                    }
+                )
+    return findings
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Static Roslyn analyzer config (.NET 8-10) gate audit.")
+    parser.add_argument("target_dir", help="Path to target .NET solution root.")
+    parser.add_argument("--fail-on", choices=("ERROR", "WARN"), default="ERROR")
+    args = parser.parse_args()
+
+    target = Path(args.target_dir)
+    if not target.exists() or not target.is_dir():
+        print(f"ERROR: target directory not found: {target}", file=sys.stderr)
+        return 2
+
+    findings = scan_dir(target)
+    errors = sum(1 for f in findings if f["severity"] == "ERROR")
+    warns = sum(1 for f in findings if f["severity"] == "WARN")
+    print(
+        json.dumps(
+            {
+                "tool": "audit_roslyn_config",
+                "target": target.as_posix(),
+                "summary": {"total": len(findings), "errors": errors, "warnings": warns},
+                "findings": findings,
+            },
+            indent=2,
+        )
+    )
+    return 1 if (findings if args.fail_on == "WARN" else errors > 0) else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

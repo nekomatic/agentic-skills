@@ -1,0 +1,5 @@
+# BannedSymbols.txt -- Baseline Org-Wide API Restrictions (<= .NET 10)
+P:System.DateTime.Now;Use injected TimeProvider.GetUtcNow() or DateTimeOffset.UtcNow.
+M:System.Threading.Thread.Sleep(System.Int32);Avoid blocking threads; use Task.Delay with CancellationToken.
+T:System.Runtime.Serialization.Formatters.Binary.BinaryFormatter;Unsafe deserialization (RCE). Use System.Text.Json.
+M:System.String.Intern(System.String);Unbounded process-lifetime retention. Use a bounded StringPool.

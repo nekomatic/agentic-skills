@@ -1,0 +1,8 @@
+# BannedSymbols.txt -- Baseline Org-Wide API Restrictions (.NET 8-10)
+P:System.DateTime.Now;Use injected TimeProvider.GetUtcNow() or DateTimeOffset.UtcNow.
+P:System.Threading.Tasks.Task`1.Result;Use await to prevent thread-pool starvation (VSTHRD002).
+M:System.Threading.Tasks.Task.Wait;Use await to prevent deadlocks (VSTHRD002).
+M:System.Threading.Thread.Sleep(System.Int32);Avoid blocking threads; use Task.Delay with CancellationToken.
+T:System.Runtime.Serialization.Formatters.Binary.BinaryFormatter;Unsafe deserialization (RCE). Use System.Text.Json.
+T:System.Security.Cryptography.MD5;Weak hash algorithm. Use SHA256 or SHA512.
+M:System.Type.GetType(System.String);Breaks Native AOT trimming. Use static dispatch or source generation.

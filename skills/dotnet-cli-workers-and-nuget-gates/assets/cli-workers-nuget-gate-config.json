@@ -1,0 +1,5 @@
+{
+  "schema": "dotnet-cli-workers-and-nuget-gates/v1",
+  "notes": "Keep disabledRules empty by default. Suppress CWN007 only after documented legal/license approval.",
+  "disabledRules": []
+}

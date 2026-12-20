@@ -1,0 +1,14 @@
+{
+  "name": "example-team-marketplace",
+  "owner": {
+    "name": "example-team"
+  },
+  "plugins": [
+    {
+      "name": "team-quality-plugin",
+      "source": "./plugins/team-quality-plugin",
+      "version": "1.0.0",
+      "description": "Portable multi-harness quality checks bundle."
+    }
+  ]
+}

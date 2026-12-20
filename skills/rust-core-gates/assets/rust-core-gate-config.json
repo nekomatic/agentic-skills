@@ -1,0 +1,5 @@
+{
+  "schema": "rust-core-gates/v1",
+  "notes": "Keep disabledRules empty by default. Never suppress RST001 (await holding lock) or RST005 (undocumented unsafe).",
+  "disabledRules": []
+}

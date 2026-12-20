@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" Version="2.*" />
+    <PackageReference Include="PactNet" Version="5.*" />
+    <PackageReference Include="AwesomeAssertions" Version="8.*" />
+  </ItemGroup>
+</Project>

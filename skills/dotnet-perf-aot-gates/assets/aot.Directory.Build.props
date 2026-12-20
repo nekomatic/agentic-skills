@@ -1,0 +1,10 @@
+<Project>
+  <!-- Layer-1 Native AOT & Trimming Readiness Properties (<= .NET 10) -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <IsAotCompatible>true</IsAotCompatible>
+    <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
+    <WarningsAsErrors>$(WarningsAsErrors);IL2026;IL3050;IL2070;IL2075</WarningsAsErrors>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,19 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "read_file|write_file|edit_file|run_command",
+        "optional": false,
+        "failClosed": true,
+        "env_redaction": true,
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run python guard_env.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+modules:
+  - app
+  - plugins/version-stamp
+
+plugins:
+  - ./plugins/version-stamp

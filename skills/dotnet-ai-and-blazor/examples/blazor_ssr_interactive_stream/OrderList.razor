@@ -1,0 +1,61 @@
+@page "/orders"
+@attribute [StreamRendering]
+@using System.Collections.Immutable
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+
+<h3>Recent Orders</h3>
+
+@if (_orders.IsDefault)
+{
+    <p>Loading orders...</p>
+}
+else if (_orders.IsEmpty)
+{
+    <p>No orders found.</p>
+}
+else
+{
+    <ul>
+        @foreach (var order in _orders)
+        {
+            <li>@order.Code - @order.Status</li>
+        }
+    </ul>
+}
+
+@code {
+    public sealed record OrderRow(string Code, string Status);
+
+    private ImmutableArray<OrderRow> _orders;
+    private IJSObjectReference? _module;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _orders = await LoadOrdersAsync(CancellationToken.None);
+    }
+
+    private static Task<ImmutableArray<OrderRow>> LoadOrdersAsync(CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        ImmutableArray<OrderRow> rows = [new("ORD-1001", "Confirmed"), new("ORD-1002", "Shipped")];
+        return Task.FromResult(rows);
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_module is null)
+        {
+            return;
+        }
+
+        try
+        {
+            await _module.DisposeAsync();
+        }
+        catch (JSDisconnectedException)
+        {
+            // Expected when the browser circuit disconnects during teardown.
+        }
+    }
+}

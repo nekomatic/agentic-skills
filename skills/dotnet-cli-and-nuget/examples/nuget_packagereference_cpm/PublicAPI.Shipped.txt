@@ -1,0 +1,4 @@
+#nullable enable
+Example.SampleLibrary.SampleClient
+Example.SampleLibrary.SampleClient.SampleClient() -> void
+Example.SampleLibrary.SampleClient.Ping() -> string!

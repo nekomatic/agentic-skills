@@ -1,0 +1,7 @@
+{
+  "schema": "agentic-loop-safety-gates/v1",
+  "notes": "Keep disabledRules empty by default. Never suppress AGL001, AGL005, or AGL006 in unattended CI pipelines.",
+  "maxJsonlBytes": 1048576,
+  "defaultMaxIterations": 10,
+  "disabledRules": []
+}

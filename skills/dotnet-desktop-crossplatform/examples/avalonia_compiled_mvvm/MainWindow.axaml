@@ -1,0 +1,39 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:CrossPlatformDesktop.AvaloniaMvvm"
+        x:Class="CrossPlatformDesktop.AvaloniaMvvm.MainWindow"
+        x:DataType="local:MainViewModel"
+        Title="Catalog Workspace"
+        Width="960"
+        Height="640">
+  <DockPanel Margin="16">
+    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="8" Margin="0,0,0,12">
+      <TextBox Width="280"
+               Watermark="Filter items..."
+               AutomationProperties.AutomationId="SearchBox"
+               Text="{Binding SearchQuery, Mode=TwoWay}" />
+      <Button Content="Refresh"
+              AutomationProperties.AutomationId="RefreshButton"
+              Command="{Binding RefreshCommand}" />
+      <Button Content="Cancel"
+              AutomationProperties.AutomationId="CancelButton"
+              Command="{Binding RefreshCancelCommand}" />
+      <TextBlock VerticalAlignment="Center"
+                 AutomationProperties.AutomationId="StatusLabel"
+                 Text="{Binding StatusMessage}" />
+    </StackPanel>
+
+    <ListBox ItemsSource="{Binding VisibleItems}"
+             AutomationProperties.AutomationId="ItemsList">
+      <ListBox.ItemTemplate>
+        <DataTemplate x:DataType="local:CatalogItem">
+          <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="16">
+            <TextBlock Text="{Binding Name}" />
+            <TextBlock Grid.Column="1" Text="{Binding Category}" />
+            <TextBlock Grid.Column="2" Text="{Binding UnitPrice, StringFormat='{}{0:C}'}" />
+          </Grid>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+  </DockPanel>
+</Window>

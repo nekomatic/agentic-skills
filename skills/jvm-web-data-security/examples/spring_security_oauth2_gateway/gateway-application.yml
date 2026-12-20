@@ -1,0 +1,22 @@
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: orders-api
+          uri: https://orders.internal.example
+          predicates:
+            - Path=/api/orders/**
+          filters:
+            - TokenRelay=
+            - name: RequestRateLimiter
+              args:
+                deny-empty-key: true
+                redis-rate-limiter.replenishRate: 20
+                redis-rate-limiter.burstCapacity: 40
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: https://idp.example.internal/realms/platform
+          audiences:
+            - orders-api
